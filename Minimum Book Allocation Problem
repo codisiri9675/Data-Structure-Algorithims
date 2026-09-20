@@ -1,0 +1,76 @@
+class Solution {
+
+    static boolean isValidAnswer(int[] arr, int k, long maxPages) {
+
+        int studentCount = 1;
+        long pages = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            // Current book itself cannot fit
+            if (arr[i] > maxPages) {
+                return false;
+            }
+
+            if (pages + arr[i] <= maxPages) {
+
+                // Same student ko book assign karo
+                pages += arr[i];
+
+            } else {
+
+                // New student
+                studentCount++;
+
+                if (studentCount > k) {
+                    return false;
+                }
+
+                // Current book new student ko
+                pages = arr[i];
+            }
+        }
+
+        return true;
+    }
+
+    public int findPages(int[] arr, int k) {
+
+        if (arr.length < k) {
+            return -1;
+        }
+
+        int n = arr.length;
+
+        // Minimum = maximum single book
+        long s = 0;
+
+        // Maximum = total pages
+        long e = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            s = Math.max(s, arr[i]);
+            e += arr[i];
+        }
+
+        long ans = -1;
+
+        while (s <= e) {
+
+            long mid = s + (e - s) / 2;
+
+            if (isValidAnswer(arr, k, mid)) {
+
+                ans = mid;
+                e = mid - 1;
+
+            } else {
+
+                s = mid + 1;
+            }
+        }
+
+        return (int) ans;
+    }
+}
